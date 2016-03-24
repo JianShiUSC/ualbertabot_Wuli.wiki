@@ -92,4 +92,22 @@ setWorkerScout(): 如果我们之前有一个工人探路，则把它分配给Wo
 
 drawScoutInformation()
 
-moveScouts(): 若没有workerScout，返回；计算scout的血量，调用gasSteal() 函数，计算敌人基地的位置；根据worker是否是idle状态，或者worker是否携带gas判断gassteal过程是否完成。若还处于偷气的过程中，则返回。   **如果我们知道了敌人的区域 以及 我们的scout的位置**，计算scout距离敌人的距离 以及 scout是否在敌人的攻击区域内。我们只关心我们的scout是否在敌人的区域内被攻击，若血量比之前少，则被攻击；若未被攻击且enemyworker不在半径区域内，则未被攻击；**若scout在敌人的区域内**，获取距离最近的敌人worker，*若scout未被攻击*，若有敌人的worker在附近，不断骚扰他，否则无worker在附近，向着敌军基地移动；否则若scout被攻击，更新状态，followPerimeter；否则若scout不在敌人的区域内，更新状态，followPerimeter；否则更新状态，followPerimeter；
+moveScouts(): 若没有workerScout，返回；计算scout的血量，调用gasSteal() 函数，计算敌人基地的位置；根据worker是否是idle状态，或者worker是否携带gas判断gassteal过程是否完成。若还处于偷气的过程中，则返回。   **如果我们知道了敌人的区域 以及 我们的scout的位置**，计算scout距离敌人的距离 以及 scout是否在敌人的攻击区域内。我们只关心我们的scout是否在敌人的区域内被攻击，若血量比之前少，则被攻击；若未被攻击且enemyworker不在半径区域内，则未被攻击；**若scout在敌人的区域内**，获取距离最近的敌人worker，**若scout未被攻击**，**若有敌人的worker在附近**，不断骚扰他，**否则无worker在附近**，向着敌军基地移动；**否则若scout被攻击**，更新状态，followPerimeter；**否则若scout不在敌人的区域内**，更新状态，followPerimeter；否则更新状态，followPerimeter；若没有敌人的基地信息，则对于敌人基地的每一个起始位置tile，派一个zergling去寻路
+
+followPerimeter(): 安排逃跑的方向
+
+gasSteal(): 若策略不是GasStealWithScout，更新GasSteal的状态，返回；若在偷气，返回；若worker没有去寻路，更新GasSteal状态，返回；若无敌人基地位置，更新GasSteal状态，返回；若无敌人的geyser位置，更新GasSteal状态，返回；若没有在偷气，使工人去偷气，更新GasSteal状态
+
+closestEnemyWorker(): 对于敌军的所有unit，如果其类型为worker并且正在建造，返回该unit；对于敌军所有unit，若其类型为worker，计算他距离geyser的距离，更新最大距离以及敌方工人
+
+getEnemyGeyser()
+
+enemyWorkerInRadius(): worker && 距离小于300，true
+
+immediateThreat(): 对于敌军的每个单元，若其为worker并且在攻击，将该单元加入enemyAttackingWorkers集合；若scout在被攻击，return true；若有敌军的攻击单元距离scout一定距离内，返回true；否则返回false
+
+getClosestVertexIndex(): 获取距离某个unit最近的顶点的index
+
+getFleePosition(): 获取敌人的基地位置，若这是第一次flee，我们没有之前的周长索引：获取多边形中最近的位置，若没有最近的位置，返回基地起始位置，否则返回index对应的点；若我们依旧在从之前的frame逃跑，获取下一个离我们最近的位置，返回该index对应的位置
+
+calculateEnemyRegionVertices(): 若没有敌军基地位置 或 敌军区域，直接返回；
