@@ -37,3 +37,23 @@ defendWithWorkers(): this function can only be called if we have no fighters to 
 numZerglingsInOurBase(): 对于敌军的每一个单元，若其类型不是Zerg_Zergling，continue；否则若其距离基地的距离小于一定范围，Zergling计数增加，返回Zergling数量
 
 beingBuildingRushed(): 对于敌军的每一个单元，若其类型为建筑物，返回true，否则返回false
+
+##Squad
+
+update(): Call updateUnits() to update all necessary unit information within this squad. Bool needToRegroup to determine whether or not we should regroup. If we need to regroup, get regroup position, regroup meleeManager, rangedManager, tankManager and medicManager. Otherwise, execute micro order.
+
+isEmpty()
+
+getPriority()
+
+setPriority()
+
+updateUnits(): call setAllUnits(), setNearEnemyUnits(), addUnitsToMicroManagers();
+
+setAllUnits(): 更新units集合，对于units集合中的每个元素，若 unit 处于完成状态 && unit的血量大于0 && unit存在 && unit的位置是有效的 && unit的类型不是未知，向新的units集合中加入该unit
+
+setNearEnemyUnits()
+
+addUnitsToMicroManagers(): 对于每一个units中的单元，如果它是completed状态，血量大于0，并且存在的话：若其类型为Terran_Medic，向medicUnits中加入unit；若其类型为Terran_Siege_Tank_Siege_Mode || Terran_Siege_Tank_Tank_Mode，向tankUnits中加入unit；若其类型isDetector，并且其类型不是building，向detectorUnits中加入unit；若其类型为Protoss_Shuttle || Terran_Dropship，向transportUnits中加入unit；若其地面武器攻击距离大于32 || 其类型为Protoss_Reaver || 其类型为Zerg_Scourge，向rangedUnits中加入unit；若其地面武器攻击距离小于等于32，向meleeUnits中加入unit
+
+needsToRegroup(): 
