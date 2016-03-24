@@ -110,4 +110,6 @@ getClosestVertexIndex(): 获取距离某个unit最近的顶点的index
 
 getFleePosition(): 获取敌人的基地位置，若这是第一次flee，我们没有之前的周长索引：获取多边形中最近的位置，若没有最近的位置，返回基地起始位置，否则返回index对应的点；若我们依旧在从之前的frame逃跑，获取下一个离我们最近的位置，返回该index对应的位置
 
-calculateEnemyRegionVertices(): 若没有敌军基地位置 或 敌军区域，直接返回；
+calculateEnemyRegionVertices(): 若没有敌军基地位置 或 敌军区域，直接返回；。。。。。未完待续
+
+##MicroManager
