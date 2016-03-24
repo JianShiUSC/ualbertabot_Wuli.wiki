@@ -92,4 +92,4 @@ setWorkerScout(): 如果我们之前有一个工人探路，则把它分配给Wo
 
 drawScoutInformation()
 
-moveScouts(): 若没有workerScout，返回；计算scout的血量，调用gasSteal() 函数，计算敌人基地的位置；根据worker是否是idle状态，或者worker是否携带gas判断gassteal过程是否完成。若还处于偷气的过程中，则返回。   **如果我们知道了敌人的区域 以及 我们的scout的位置**，计算scout距离敌人的距离 以及 scout是否在敌人的攻击区域内。我们只关心我们的scout是否在敌人的区域内被攻击，若血量比之前少，则被攻击；若未被攻击且enemyworker不在半径区域内，则未被攻击；**若scout在敌人的区域内**，获取距离最近的敌人worker，若scout未被攻击，若有敌人的worker在附近，不断骚扰他，否则无worker在附近，向着敌军基地移动；否则若scout被攻击，更新状态，followPerimeter；否则若scout不在敌人的区域内，更新状态，followPerimeter；否则更新状态，followPerimeter；
+moveScouts(): 若没有workerScout，返回；计算scout的血量，调用gasSteal() 函数，计算敌人基地的位置；根据worker是否是idle状态，或者worker是否携带gas判断gassteal过程是否完成。若还处于偷气的过程中，则返回。   **如果我们知道了敌人的区域 以及 我们的scout的位置**，计算scout距离敌人的距离 以及 scout是否在敌人的攻击区域内。我们只关心我们的scout是否在敌人的区域内被攻击，若血量比之前少，则被攻击；若未被攻击且enemyworker不在半径区域内，则未被攻击；**若scout在敌人的区域内**，获取距离最近的敌人worker，*若scout未被攻击*，若有敌人的worker在附近，不断骚扰他，否则无worker在附近，向着敌军基地移动；否则若scout被攻击，更新状态，followPerimeter；否则若scout不在敌人的区域内，更新状态，followPerimeter；否则更新状态，followPerimeter；
