@@ -56,4 +56,33 @@ setNearEnemyUnits()
 
 addUnitsToMicroManagers(): 对于每一个units中的单元，如果它是completed状态，血量大于0，并且存在的话：若其类型为Terran_Medic，向medicUnits中加入unit；若其类型为Terran_Siege_Tank_Siege_Mode || Terran_Siege_Tank_Tank_Mode，向tankUnits中加入unit；若其类型isDetector，并且其类型不是building，向detectorUnits中加入unit；若其类型为Protoss_Shuttle || Terran_Dropship，向transportUnits中加入unit；若其地面武器攻击距离大于32 || 其类型为Protoss_Reaver || 其类型为Zerg_Scourge，向rangedUnits中加入unit；若其地面武器攻击距离小于等于32，向meleeUnits中加入unit
 
-needsToRegroup(): 
+needsToRegroup(): 若UseSparcraftSimulation，返回false；若units集合为空 || 命令不为攻击，返回false（if we are not attacking, never regroup）；若没有距离敌人最近的单元，返回false；对于我方军队的每个单元，判断其是否在敌人的攻击范围内，若不在攻击范围内，返回false；some simulation process；若我们在DT_RUSH 并且 DT 死亡的数量为0，返回false；布尔值retreat取决于score是否小于0，若小于零则撤退；若不撤退 并且 当前的时间减去上次撤退的时间 小于 switchTime，waiting；否则设置当前的撤退时间为当前时间
+
+setSquadOrder()
+
+containsUnit()
+
+clear(): 对于每个我方单元，若其类型为worker，让其继续worker的工作
+
+unitNearEnemy(): 返回是否有我方unit在敌军unit附近
+
+calcCenter(): 计算units的平均中心位置
+
+calcRegroupPosition(): 对于每一个不在敌军附近的单元，获取其与敌人的距离的最小值，设为regroup的位置
+
+unitClosestToEnemy(): 对于我方的每一个非Protoss_Observer单位，获取单元和order间的距离，找到最近的unit和距离。若没有最近的单元，对于我方的每一个非Protoss_Observer单位，获取单元和敌军基地的距离，找到最近的unit和距离，返回最近的unit
+
+SquadUnitsNear(): 返回距离某个指定位置在一定范围内的我军unit个数
+
+getUnits()
+
+getSquadOrder()
+
+addUnit()
+
+removeUnit()
+
+getName()
+
+##ScoutManager
+
