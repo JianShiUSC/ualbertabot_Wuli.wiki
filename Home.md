@@ -15,4 +15,25 @@ updateDropSquads(): 略
 
 updateScoutDefenseSquad(): 若没有combatUnits，do nothing；获取我们基地的区域，把处于我们基地区域的敌人unit加入到enemyUnitsInRegion set中。若我们基地区域有且只有一个敌方势力，并且该unit类型为worker，布尔值assignScoutDefender置为true。从SquadData中获取scoutDefenseSquad，若当前没有scoutDefenseSquad 并且 assignScoutDefender为true，我们应该分配一个worker过去：从enemyUnitsInRegion中找到第一个unit即为enemyWorker，找到距离enemyWorker最近的我方势力，即为workerDefender，若enemyWorker和workerDefender均不为空，把 workerDefender 设为 combatWorker 并把 workerDefender 分配到 scoutDefenseSquad 中。若scoutDefenseSquad不为空 并且 assignScoutDefender为false，我们不应该分配一个工人追逐scout，所以应该把这个worker从squad中拿出来：对于scoutDefenseSquad中的每一个unit，使其停止防守工作，如果它的种类是worker，让它继续做自己的工作（采矿？），清除scoutDefenseSquad
 
-updateDefenseSquads(): 若没有combatUnits，do nothing；获取敌方的基地位置，并获取敌方的区域。**对于我方势力所占据的每一个区域**：若我方的某个区域和敌方的某个区域重合，continue（因为我们不应该在敌军区域内部防守，会影响我们抢gas？？）；若我方势力区域的中心无效，continue；对于敌军的每一个单元，若该单元的类型为Zerg_Lord，continue，因为我们不关心他们看到了什么，不用对其进行防守；若敌军的单元落在我军的区域内，enemyUnitsInRegion set（用于记录在我军区域内部的敌方单元）加入该unit；对于enemyUnitsInRegion中的每个元素，若其类型为worker，将其从enemyUnitsInRegion set中剔除，因为我们我们默认他为scout；若enemyUnitsInRegion为空，在这个区域中没有需要防守的，若在这个区域中有一个defense squad存在，将其移除；若enemyUnitsInRegion不为空，该区域需要防守，若这个区域没有defense squad存在，建立一个；根据中心区域的横纵坐标建立每个小分队的名字，更新防守小分队的内部单元。end for。
+updateDefenseSquads(): 若没有combatUnits，do nothing；获取敌方的基地位置，并获取敌方的区域。**对于我方势力所占据的每一个区域**：若我方的某个区域和敌方的某个区域重合，continue（因为我们不应该在敌军区域内部防守，会影响我们抢gas？？）；若我方势力区域的中心无效，continue；对于敌军的每一个单元，若该单元的类型为Zerg_Lord，continue，因为我们不关心他们看到了什么，不用对其进行防守；若敌军的单元落在我军的区域内，enemyUnitsInRegion set（用于记录在我军区域内部的敌方单元）加入该unit；对于enemyUnitsInRegion中的每个元素，若其类型为worker，将其从enemyUnitsInRegion set中剔除，因为我们我们默认他为scout；若enemyUnitsInRegion为空，在这个区域中没有需要防守的，若在这个区域中有一个defense squad存在，将其移除；若enemyUnitsInRegion不为空，该区域需要防守，若这个区域没有defense squad存在，建立一个；根据中心区域的横纵坐标建立每个小分队的名字，更新防守小分队的内部单元。end for。对于我们的每一个防守小分队，如果在其周围没有敌军单元，移除该小分队。
+
+updateDefenseSquadUnits(): 获取飞行单元以及地面单元，若无需防守者则清除防守分队。当 所需的飞行单元防守者 大于 小分队中的飞行的防守者 + 加入的飞行单元防守者 时，利用findClosestDefender()函数找到最近的防守者，若找到则将其加入小分队中，否则我们将无法找到另一个防守者，退出循环。地面防守者同理。
+
+findClosestDefender(): 对于combatUnits集合中的每一个元素，如果所需防守类型为空中防守，并且这个元素不能对空 || 所需防守类型为对地类型并且这个单元不能对地，continue；若当前元素不能被分配到防守小分队中，continue；若该单元类型为worker，并且当前不是zerglingrush，并且没有在建造rush，continue；计算每个单元的距离，更新最近的防守者。
+
+getDefendLocation()
+
+drawSquadInformation()
+
+getMainAttackLocation(): 获取敌人的基地位置。四种选择：1）如果我们见到敌军单元在某区域中，攻击这个区域：若敌军基地存在，获取该区域内的所有敌军单元，若敌军基地未被探索 或者 基地区域敌军不为空，返回敌军基地位置。
+2）攻击已知的敌军建筑：若类型为建筑 并且 位置存在，返回其位置
+3）攻击可见的敌军单元（非overlords）
+4）见不到地图，边探索边打
+
+findClosestWorkerToTarget(): 对于每一个worker，如果他是一个free的worker，获取其距离目标的距离，更新最近距离 以及 距离最近的worker
+
+defendWithWorkers(): this function can only be called if we have no fighters to defend with，获取home nexus的位置，对于每一个敌军单元，若其类型为Zerg_Zergling，并且其距离基地的距离小于防守半径，enemy的计数器++，返回敌人的数量。（若有敌人，则代表我们需要防守）
+
+numZerglingsInOurBase(): 对于敌军的每一个单元，若其类型不是Zerg_Zergling，continue；否则若其距离基地的距离小于一定范围，Zergling计数增加，返回Zergling数量
+
+beingBuildingRushed(): 对于敌军的每一个单元，若其类型为建筑物，返回true，否则返回false
