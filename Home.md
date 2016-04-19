@@ -113,3 +113,13 @@ getFleePosition(): 获取敌人的基地位置，若这是第一次flee，我们
 calculateEnemyRegionVertices(): 若没有敌军基地位置 或 敌军区域，直接返回；。。。。。未完待续
 
 ##MicroManager
+
+
+##CombatCommander  
+void Micro::SmarterKiteTarget(BWAPI::Unit rangedUnit, BWAPI::Unit target, BWAPI::Unit Closest, const BWAPI::Unitset& targets, BWAPI::Unit attackee)  
+开始用断言式确保 rangedUnit 和 target 存在；取得 rangedUnit 的攻击距离存入 range 变量中；若 rangedUnit 为 dragoon 并且 升级龙骑的速度，龙骑的攻击距离 range 提升为 6 * 32；布尔变量kitelonger决定rangedUnit是否可以放风筝，若rangedUnit不可以放风筝 并且 rangedUnit 的攻击范围小于等于 攻击目标的攻击距离（we can't kite it），调用 SmartAttackUnit。  
+
+布尔变量 kite 初始值为 true；double dist初始值为rangedUnit到target的距离；double speed初始值为target的速度。if the target can't attack back don't kite；if the target is building don't kite；获取距离Closest最近的zealot并返回；  
+if we can't shoot, run away：如果在放风筝 && （rangedUnit的武器还没有冷却||Closest和target的距离小于64）&& rangedUnit不在移动，设置布尔变量found来判断是否找到了fleePosition；若升级龙骑速度，整形变量longer = 8，否则longer = 6；调用GetKiteVector获取逃跑的方向flee，通过flee计算出逃跑的位置fleePosition
+
+else we can shoot, fight with attackee
